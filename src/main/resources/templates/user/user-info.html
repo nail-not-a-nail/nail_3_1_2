@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:form="http://www.w3.org/1999/xhtml">
+
+<body>
+<h2 th:text="${user.id != null} ? 'Изменение' : 'Добавление'"></h2>
+<br>
+
+<div class="user-id" th:if="${user.id != null}">
+    <strong>ID :</strong> <span th:text="${user.id}"></span>
+</div>
+
+<form th:action="@{${user.id != null} ? '/saveUpdateUser' : '/saveAddUser'}"
+      th:object="${user}"
+      method="post">
+
+    <input type="hidden" th:field="*{id}" />
+
+    <div class="form-group">
+        <label for="name">Имя:</label>
+        <input type="text" id="name" th:field="*{name}" required />
+    </div>
+
+    <div class="form-group">
+        <label for="surname">Фамилия:</label>
+        <input type="text" id="surname" th:field="*{surname}" required />
+    </div>
+
+    <div class="actions">
+
+        <button type="submit" class="btn"
+                th:classappend="${user.id != null} ? 'updateUser' : 'saveUser'"
+                th:text="${user.id != null} ? 'Обновить' : 'Сохранить'">
+            Сохранить
+        </button>
+    </div>
+</form>
+</body>
+</html>
