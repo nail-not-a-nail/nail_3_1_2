@@ -10,7 +10,7 @@ import java.util.List;
 public interface UserDAO {
     List<User> getAll();
     User getId(Long id);
-    public void saveUser(User user);
-    public void deleteUser(Long id);
-    public void updateUser(User user);
+    void saveUser(User user);
+    void deleteUser(Long id);
+    void updateUser(User user);
 }

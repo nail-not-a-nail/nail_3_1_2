@@ -14,15 +14,13 @@ import java.util.List;
 public class UserServiceImpl implements UserService {
 
     @Autowired
-    UserDAO userDAO = new UserDAOImpl();
+    private UserDAO userDAO;
 
-    @Transactional
     @Override
     public List<User> getAll() {
         return userDAO.getAll();
     }
 
-    @Transactional
     @Override
     public User getId (Long id) { return userDAO.getId(id);}
 

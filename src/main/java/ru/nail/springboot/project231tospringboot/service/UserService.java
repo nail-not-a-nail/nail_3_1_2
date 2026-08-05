@@ -7,8 +7,8 @@ import java.util.List;
 
 public interface UserService {
     List<User> getAll();
-    public User getId(Long id);
-    public void saveUser(User user);
-    public void deleteUser(Long id);
-    public void updateUser(User user);
+    User getId(Long id);
+    void saveUser(User user);
+    void deleteUser(Long id);
+    void updateUser(User user);
 }

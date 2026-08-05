@@ -16,7 +16,7 @@ public class UserController {
     @Autowired
     private UserService userService;
 
-    @GetMapping(value="")
+    @GetMapping
     public String getAll (ModelMap modelMap) {
         modelMap.addAttribute("users", userService.getAll());
         return "user/users";
