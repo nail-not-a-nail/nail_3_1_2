@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title th:text="${user.id == null}
+        ? 'Добавление пользователя'
+        : 'Редактирование пользователя'">
+    </title>
+</head>
+
+<body>
+
+<h1 th:text="${user.id == null}
+    ? 'Добавление пользователя'
+    : 'Редактирование пользователя'">
+</h1>
+
+<form
+        th:action="@{/admin/save}"
+        th:object="${user}"
+        method="post">
+
+    <input
+            type="hidden"
+            th:field="*{id}">
+
+    <div>
+        <label for="name">Имя:</label>
+        <input
+                type="text"
+                id="name"
+                th:field="*{name}"
+                required>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="surname">Фамилия:</label>
+        <input
+                type="text"
+                id="surname"
+                th:field="*{surname}"
+                required>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="username">Username:</label>
+        <input
+                type="text"
+                id="username"
+                th:field="*{username}"
+                required>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="password">Пароль:</label>
+        <input
+                type="password"
+                id="password"
+                name="password"
+                autocomplete="new-password"
+                th:required="${user.id == null}">
+
+        <p th:if="${user.id != null}">
+
+        </p>
+    </div>
+
+    <br>
+
+    <div>
+        <strong>Роли:</strong>
+
+        <div th:each="role : ${allRoles}">
+            <label>
+                <input
+                        type="checkbox"
+                        name="roleIds"
+                        th:value="${role.id}"
+                        th:checked="${user.roles.contains(role)}">
+
+                <span
+                        th:text="${role.name}">
+                </span>
+            </label>
+        </div>
+    </div>
+
+    <br>
+
+    <button type="submit">
+        Сохранить
+    </button>
+
+</form>
+
+<br>
+
+<a th:href="@{/admin}">
+    Назад
+</a>
+
+</body>
+</html>

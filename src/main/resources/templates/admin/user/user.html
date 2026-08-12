@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>User</title>
+</head>
+
+<body>
+
+<h1>Страница пользователя</h1>
+
+<p>
+    <strong>ID:</strong>
+    <span th:text="${user.id}"></span>
+</p>
+
+<p>
+    <strong>Имя:</strong>
+    <span th:text="${user.name}"></span>
+</p>
+
+<p>
+    <strong>Фамилия:</strong>
+    <span th:text="${user.surname}"></span>
+</p>
+
+<p>
+    <strong>Username:</strong>
+    <span th:text="${user.username}"></span>
+</p>
+
+<p>
+    <strong>Роли:</strong>
+
+    <span
+            th:each="role : ${user.roles}"
+            th:text="${role.name + ' '}">
+    </span>
+</p>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">
+        Выйти
+    </button>
+</form>
+
+</body>
+</html>
