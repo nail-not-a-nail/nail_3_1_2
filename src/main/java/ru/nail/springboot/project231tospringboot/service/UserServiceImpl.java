@@ -46,6 +46,16 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
     @Override
     @Transactional
+    public void saveOrUpdate(User user) {
+        if (user.getId() == null) {
+            saveUser(user);
+        } else {
+            updateUser(user);
+        }
+    }
+
+    @Override
+    @Transactional
     public void deleteUser(Long id) {
         userDAO.deleteUser(id);
     }

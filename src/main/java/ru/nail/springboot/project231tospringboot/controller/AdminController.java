@@ -47,14 +47,10 @@ public class AdminController {
     }
 
     @PostMapping("/save")
-    public String saveUser(
-            @ModelAttribute("user") User user,
-            @RequestParam(value = "roleIds", required = false) List<Long> roleIds) {
+    public String saveUser(@ModelAttribute("user") User user,
+                           @RequestParam(value = "roleIds", required = false) List<Long> roleIds) {
         user.setRoles(getRolesByIds(roleIds));
-        if (user.getId() == null) {
-            userService.saveUser(user);
-        } else {
-            userService.updateUser(user);}
+        userService.saveOrUpdate(user);
         return "redirect:/admin";
     }
 
