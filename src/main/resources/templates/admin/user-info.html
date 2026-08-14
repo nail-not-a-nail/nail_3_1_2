@@ -18,9 +18,9 @@
 </h1>
 
 <form
-        th:action="@{/admin/save}"
-        th:object="${user}"
-        method="post">
+        th:action="@{${user.id == null ? '/admin/create' : '/admin/update'}}"
+        method="post"
+        th:object="${user}">
 
     <input
             type="hidden"

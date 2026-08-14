@@ -8,18 +8,23 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.nail.springboot.project231tospringboot.dao.UserDAO;
 import ru.nail.springboot.project231tospringboot.models.User;
+import ru.nail.springboot.project231tospringboot.models.Role;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Service
 public class UserServiceImpl implements UserService, UserDetailsService {
 
     private final UserDAO userDAO;
     private final PasswordEncoder passwordEncoder;
+    private final RoleService roleService;
 
-    public UserServiceImpl(UserDAO userDAO, PasswordEncoder passwordEncoder) {
+    public UserServiceImpl(UserDAO userDAO, PasswordEncoder passwordEncoder, RoleService roleService) {
         this.userDAO = userDAO;
         this.passwordEncoder = passwordEncoder;
+        this.roleService = roleService;
     }
 
     @Override
@@ -42,16 +47,6 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     public void saveUser(User user) {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         userDAO.saveUser(user);
-    }
-
-    @Override
-    @Transactional
-    public void saveOrUpdate(User user) {
-        if (user.getId() == null) {
-            saveUser(user);
-        } else {
-            updateUser(user);
-        }
     }
 
     @Override
@@ -91,4 +86,28 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
         return user;
     }
+
+    @Override
+    public Set<Role> getRolesByIds(List<Long> roleIds) {
+        Set<Role> roles = new HashSet<>();
+        if (roleIds == null) {
+            return roles;
+        }
+        for (Long roleId : roleIds) {
+            Role role = roleService.getById(roleId); // нужно внедрить RoleService
+            if (role != null) {
+                roles.add(role);
+            }
+        }
+        return roles;
+    }
+
+    @Override
+    @Transactional
+    public void createUser(User user) {
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        userDAO.saveUser(user);
+    }
+
+
 }

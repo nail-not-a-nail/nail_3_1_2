@@ -46,14 +46,6 @@ public class AdminController {
         return "admin/user-info";
     }
 
-    @PostMapping("/save")
-    public String saveUser(@ModelAttribute("user") User user,
-                           @RequestParam(value = "roleIds", required = false) List<Long> roleIds) {
-        user.setRoles(getRolesByIds(roleIds));
-        userService.saveOrUpdate(user);
-        return "redirect:/admin";
-    }
-
     @PostMapping("/delete")
     public String deleteUser(
             @RequestParam("id") Long id) {
@@ -61,17 +53,20 @@ public class AdminController {
         return "redirect:/admin";
     }
 
-    private Set<Role> getRolesByIds(List<Long> roleIds) {
-        Set<Role> roles = new HashSet<>();
-        if (roleIds == null) {
-            return roles;
-        }
-        for (Long roleId : roleIds) {
-            Role role = roleService.getById(roleId);
-            if (role != null) {
-                roles.add(role);
-            }
-        }
-        return roles;
+    @PostMapping("/create")
+    public String createUser(@ModelAttribute("user") User user,
+                             @RequestParam(value = "roleIds", required = false) List<Long> roleIds) {
+        user.setRoles(userService.getRolesByIds(roleIds));
+        userService.createUser(user);
+        return "redirect:/admin";
     }
+
+    @PostMapping("/update")
+    public String updateUser(@ModelAttribute("user") User user,
+                             @RequestParam(value = "roleIds", required = false) List<Long> roleIds) {
+        user.setRoles(userService.getRolesByIds(roleIds));
+        userService.updateUser(user);
+        return "redirect:/admin";
+    }
+
 }

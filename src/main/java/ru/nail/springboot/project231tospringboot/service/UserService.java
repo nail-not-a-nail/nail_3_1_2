@@ -2,7 +2,9 @@ package ru.nail.springboot.project231tospringboot.service;
 
 import ru.nail.springboot.project231tospringboot.models.User;
 
+import ru.nail.springboot.project231tospringboot.models.Role;
 import java.util.List;
+import java.util.Set;
 
 public interface UserService {
 
@@ -18,5 +20,7 @@ public interface UserService {
 
     void updateUser(User user);
 
-    void saveOrUpdate(User user);
+    void createUser (User user);
+
+    Set<Role> getRolesByIds(List<Long> roleIds);
 }
