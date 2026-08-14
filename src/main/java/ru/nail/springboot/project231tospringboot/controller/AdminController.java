@@ -3,15 +3,17 @@ package ru.nail.springboot.project231tospringboot.controller;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.ui.ModelMap;
-import org.springframework.web.bind.annotation.*;
-import ru.nail.springboot.project231tospringboot.models.Role;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import ru.nail.springboot.project231tospringboot.models.User;
 import ru.nail.springboot.project231tospringboot.service.RoleService;
 import ru.nail.springboot.project231tospringboot.service.UserService;
 
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
+
 
 @Controller
 @RequestMapping("/admin")
